@@ -22,7 +22,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        run: git clone --object-format=sha256 --depth 1 --branch main "https://github.com/${GITHUB_REPOSITORY}.git" .
+        run: |
+          git init --object-format=sha256 .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --depth=1 origin main
+          git checkout -B main FETCH_HEAD
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
