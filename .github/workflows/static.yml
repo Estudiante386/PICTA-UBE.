@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173b63">
+<title>PICTA-UBE | Tablero de comunicación</title>
+<style>
+:root{--navy:#173b63;--blue:#e8f2fb;--ink:#203044;--green:#e7f5ec;--yellow:#fff5d9;--pink:#fae9ed;--line:#d5e0ea}
+*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:var(--ink);font:17px/1.45 Arial,sans-serif}
+header{background:var(--navy);color:white;padding:22px 16px;text-align:center}
+header h1{margin:0;font-size:clamp(24px,4vw,34px)}header p{margin:6px 0 0}
+main{max-width:980px;margin:20px auto;padding:0 14px}
+.notice{background:#fff;border-left:5px solid #4b83b8;padding:12px 15px;border-radius:8px;margin-bottom:16px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+nav button,.action{border:0;border-radius:10px;padding:12px 16px;background:var(--navy);color:white;font-weight:bold;font-size:16px;cursor:pointer}
+nav button[aria-pressed=true]{background:#356f9f;outline:3px solid #b9d8f2}
+section.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:18px;margin:12px 0}
+h2{color:var(--navy);margin:0 0 14px;font-size:23px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.tile{min-height:125px;border:2px solid var(--line);border-radius:14px;background:white;padding:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;color:var(--ink);font-size:18px;font-weight:bold}
+.tile .emoji{font-size:38px;line-height:1.2}.tile:focus-visible,button:focus-visible{outline:4px solid #f0b429;outline-offset:2px}
+.tile:active{transform:scale(.98)}.blue{background:var(--blue)}.green{background:var(--green)}.yellow{background:var(--yellow)}.pink{background:var(--pink)}
+#message{font-size:22px;font-weight:bold;min-height:54px;padding:14px;background:#f0f5fa;border-radius:10px;margin-top:14px}
+.small{font-size:14px;color:#526579}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+select{padding:10px;border-radius:8px;border:1px solid var(--line);font-size:16px}
+footer{text-align:center;color:#526579;font-size:13px;padding:22px}
+@media(max-width:520px){body{font-size:16px}.tile{min-height:110px}}
+</style>
+</head>
+<body>
+<header><h1>PICTA-UBE</h1><p>Tablero de comunicación, anticipación y autorregulación</p></header>
+<main>
+<div class="notice"><strong>¿Cómo usarlo?</strong> Selecciona una tarjeta para mostrar tu mensaje. El adulto debe escuchar, responder y respetar todas las formas de comunicación. El audio es opcional.</div>
+<nav aria-label="Secciones">
+<button data-panel="comunicar" aria-pressed="true">Quiero decir</button>
+<button data-panel="necesito" aria-pressed="false">Necesito</button>
+<button data-panel="emociones" aria-pressed="false">Cómo me siento</button>
+<button data-panel="agenda" aria-pressed="false">Mi día</button>
+</nav>
+<section class="panel" id="comunicar">
+<h2>Quiero decir</h2>
+<div class="grid">
+<button class="tile blue" data-msg="Hola"><span class="emoji">👋</span>Hola</button>
+<button class="tile blue" data-msg="Sí"><span class="emoji">👍</span>Sí</button>
+<button class="tile blue" data-msg="No"><span class="emoji">✋</span>No</button>
+<button class="tile blue" data-msg="No entiendo"><span class="emoji">❓</span>No entiendo</button>
+<button class="tile blue" data-msg="Terminé"><span class="emoji">✅</span>Terminé</button>
+<button class="tile blue" data-msg="Quiero participar"><span class="emoji">🙋</span>Quiero participar</button>
+</div></section>
+<section class="panel" id="necesito" hidden>
+<h2>Necesito</h2>
+<div class="grid">
+<button class="tile green" data-msg="Necesito ayuda"><span class="emoji">🆘</span>Ayuda</button>
+<button class="tile green" data-msg="Necesito una pausa"><span class="emoji">⏸️</span>Pausa</button>
+<button class="tile green" data-msg="Quiero agua"><span class="emoji">💧</span>Quiero agua</button>
+<button class="tile green" data-msg="Necesito ir al baño"><span class="emoji">🚻</span>Baño</button>
+<button class="tile green" data-msg="Me molesta el ruido"><span class="emoji">🔇</span>Me molesta el ruido</button>
+<button class="tile green" data-msg="Quiero que me acompañes"><span class="emoji">🤝</span>Acompáñame</button>
+</div></section>
+<section class="panel" id="emociones" hidden>
+<h2>Cómo me siento</h2>
+<div class="grid">
+<button class="tile yellow" data-msg="Me siento feliz"><span class="emoji">😄</span>Feliz</button>
+<button class="tile yellow" data-msg="Me siento tranquilo"><span class="emoji">😌</span>Tranquilo</button>
+<button class="tile yellow" data-msg="Me siento triste"><span class="emoji">😢</span>Triste</button>
+<button class="tile yellow" data-msg="Estoy preocupado"><span class="emoji">😟</span>Preocupado</button>
+<button class="tile yellow" data-msg="Estoy molesto"><span class="emoji">😣</span>Molesto</button>
+<button class="tile yellow" data-msg="No sé cómo me siento"><span class="emoji">🤔</span>No sé</button>
+</div></section>
+<section class="panel" id="agenda" hidden>
+<h2>Mi día</h2>
+<p>La agenda se puede ajustar con el estudiante según las actividades reales.</p>
+<div class="grid">
+<button class="tile pink" data-msg="Ahora: aprender"><span class="emoji">📘</span>Ahora: aprender</button>
+<button class="tile pink" data-msg="Después: actividad"><span class="emoji">🧩</span>Después: actividad</button>
+<button class="tile pink" data-msg="Terminado"><span class="emoji">🏁</span>Terminado</button>
+<button class="tile pink" data-msg="Cambio de plan"><span class="emoji">🔄</span>Cambio de plan</button>
+</div></section>
+<section class="panel" aria-live="polite">
+<h2>Mi mensaje</h2><div id="message">Selecciona una tarjeta para comunicarte.</div>
+<div class="row" style="margin-top:12px">
+<button class="action" id="speak">🔊 Escuchar mensaje</button>
+<button class="action" id="clear" style="background:#526579">Limpiar</button>
+<label class="row"><input type="checkbox" id="audio" checked> Audio habilitado</label>
+</div>
+<p class="small">El audio depende de las voces disponibles en el dispositivo. Puedes utilizar el tablero sin audio.</p>
+</section>
+<footer>PICTA-UBE · Prototipo demostrativo para orientación educativa. Personalizar vocabulario, pictogramas y apoyos con el estudiante y su equipo.</footer>
+</main>
+<script>
+let current='';
+const message=document.getElementById('message');
+function choose(text){current=text;message.textContent=text;}
+document.querySelectorAll('[data-msg]').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.msg)));
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-pressed','false'));
+ b.setAttribute('aria-pressed','true');
+ document.querySelectorAll('section.panel[id]').forEach(s=>s.hidden=s.id!==b.dataset.panel);
+}));
+document.getElementById('speak').addEventListener('click',()=>{
+ if(!current){message.textContent='Primero selecciona una tarjeta.';return;}
+ if(!document.getElementById('audio').checked){message.textContent=current+' (audio deshabilitado)';return;}
+ if('speechSynthesis' in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(current);u.lang='es-ES';speechSynthesis.speak(u);}
+ else{message.textContent=current+' (audio no disponible en este navegador)';}
+});
+document.getElementById('clear').addEventListener('click',()=>{current='';message.textContent='Selecciona una tarjeta para comunicarte.';if('speechSynthesis'in window)speechSynthesis.cancel();});
+</script>
+</body></html>
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          # Upload entire repository
+          path: '.'
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
